@@ -26,9 +26,9 @@ CREATE DATABASE student_db;
 ```
 
 Configure your database connection using these environment variables:
-spring.datasource.url = jdbc:mysql://localhost:3306/student_demo
-spring.datasource.username = (set this to your username)
-spring.datasource.password = set this to your local MySQL password)
+-spring.datasource.url = jdbc:mysql://localhost:3306/student_demo
+-spring.datasource.username = (set this to your username)
+-spring.datasource.password = set this to your local MySQL password)
 
 
 ## Run the application
