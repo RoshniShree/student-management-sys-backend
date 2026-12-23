@@ -13,6 +13,8 @@ A backend REST API built with Java 21 and Spring Boot to manage student records.
 
 ## Features
 - Create, read, update, and delete student records
+- Filter by course using a JPA derived query method
+- Filter by course and department using a native SQL query
 - MySQL persistence using Spring Data JPA and Hibernate
 - Input validation using '@Valid', '@NotBlank', and '@Email'
 - Centralized exception handling using '@RestControllerAdvice'
@@ -52,6 +54,8 @@ The API runs at 'http://localhost:8080'.
 | GET | '/students/{id}' | Get a student by ID |
 | PUT | '/students/{id}' | Update a student |
 | DELETE | '/students/{id}' | Delete a student |
+| GET | '/students/course/{course}' | Filter by course |
+| GET | '/students/filter?course=Java&department=CSE' | Filter by course and department |
 
 ## Sample JSON request
 
@@ -59,7 +63,8 @@ The API runs at 'http://localhost:8080'.
 {
   "name": "Roshni",
   "email": "Roshni4@gmail.com",
-  "course": "Springboot"
+  "course": "Springboot",
+  "department": "CSE"
 }
 ```
 
