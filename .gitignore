@@ -5,4 +5,4 @@ target/
 .project
 .settings/
 .env
-application-local.properties
+
