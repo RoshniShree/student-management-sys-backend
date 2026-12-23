@@ -2,9 +2,8 @@ package com.example.studentmanagement.controller;
 
 import com.example.studentmanagement.entity.Student;
 import com.example.studentmanagement.service.StudentService;
-
 import jakarta.validation.Valid;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,36 +18,43 @@ public class StudentController {
         this.service = service;
     }
 
-    // Add student
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Student addStudent(@Valid @RequestBody Student student) {
         return service.addStudent(student);
     }
 
-    // Get all students
     @GetMapping
     public List<Student> getAllStudents() {
         return service.getAllStudents();
     }
 
-    // Get student by ID
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable int id) {
         return service.getStudentById(id);
     }
 
-    // Update student
-    @PutMapping("/{id}")
-    public Student updateStudent(
-            @PathVariable int id,
-            @Valid @RequestBody Student student) {
+    @GetMapping("/course/{course}")
+    public List<Student> getStudentsByCourse(@PathVariable String course) {
+        return service.getStudentsByCourse(course);
+    }
 
+    @GetMapping("/filter")
+    public List<Student> filterStudents(@RequestParam String course,
+                                        @RequestParam String department) {
+        return service.filterStudents(course, department);
+    }
+
+    @PutMapping("/{id}")
+    public Student updateStudent(@PathVariable int id,
+                                 @Valid @RequestBody Student student) {
         return service.updateStudent(id, student);
     }
 
-    // Delete student
     @DeleteMapping("/{id}")
-    public String deleteStudent(@PathVariable int id) {
-        return service.deleteStudent(id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteStudent(@PathVariable int id) {
+        service.deleteStudent(id);
     }
 }
+
