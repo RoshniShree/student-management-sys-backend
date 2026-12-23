@@ -27,7 +27,7 @@ CREATE DATABASE student_db;
 
 Configure your database connection using these environment variables:
 - 'DB_URL' (default: 'jdbc:mysql://localhost:3306/student_db')
-- 'DB_USERNAME' (default: 'root')
+- 'DB_USERNAME' (set this to your username)
 - 'DB_PASSWORD' (set this to your local MySQL password)
 
 
